@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- PWA: iOS -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Lịch Matthew">
+<link rel="apple-touch-icon" href="icon.svg">
+<!-- PWA: Android / Chrome -->
+<meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1e1c" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<title>Thời Khóa Biểu Của Phan Minh Nhật, Tháng 4 2026</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-primary:    #ffffff;
+  --bg-secondary:  #f5f4f0;
+  --bg-tertiary:   #eeede8;
+  --text-primary:  #1a1a18;
+  --text-secondary:#5f5e5a;
+  --text-tertiary: #888780;
+  --border-light:  rgba(0,0,0,0.12);
+  --border-medium: rgba(0,0,0,0.22);
+  --info-bg:       #e6f1fb;
+  --info-text:     #185fa5;
+  --font:          'IBM Plex Sans', system-ui, sans-serif;
+  --r-md: 8px;
+  --r-lg: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary:    #1e1e1c;
+    --bg-secondary:  #252522;
+    --bg-tertiary:   #2c2c2a;
+    --text-primary:  #f0efe9;
+    --text-secondary:#b4b2a9;
+    --text-tertiary: #888780;
+    --border-light:  rgba(255,255,255,0.10);
+    --border-medium: rgba(255,255,255,0.20);
+    --info-bg:       #0c447c;
+    --info-text:     #b5d4f4;
+  }
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  padding: 1.5rem 1rem 3rem;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── HEADER ── */
+.page-header {
+  max-width: 820px;
+  margin: 0 auto 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.page-title  { font-size: 20px; font-weight: 500; margin-bottom: 3px; }
+.page-sub    { font-size: 12px; color: var(--text-tertiary); }
+
+/* ── CARD ── */
+.card {
+  background: var(--bg-primary);
+  border-radius: var(--r-lg);
+  border: 0.5px solid var(--border-light);
+  padding: 1.25rem;
+  max-width: 820px;
+  margin: 0 auto 1rem;
+}
+
+/* ── TAB ROW ── */
+.tab-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+.tabs-left { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.tab {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 0.5px solid var(--border-medium);
+  font-size: 13px;
+  cursor: pointer;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-family: var(--font);
+  min-height: 32px;
+  touch-action: manipulation;
+  transition: background 0.12s;
+}
+.tab.active {
+  background: var(--info-bg);
+  color: var(--info-text);
+  border-color: transparent;
+  font-weight: 500;
+}
+.tab:hover:not(.active) { background: var(--bg-secondary); }
+
+.edit-btn {
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 0.5px solid var(--border-medium);
+  font-size: 12px;
+  cursor: pointer;
+  background: var(--bg-primary);
+  color: var(--text-tertiary);
+  font-family: var(--font);
+  white-space: nowrap;
+  touch-action: manipulation;
+  flex-shrink: 0;
+}
+.edit-btn.active {
+  background: #fff3cd; color: #856404; border-color: #ffc107;
+}
+@media (prefers-color-scheme: dark) {
+  .edit-btn.active { background: #3d2e00; color: #ffc107; border-color: #ffc107; }
+}
+
+/* ── LEGEND ── */
+.legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; }
+.leg-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-secondary); }
+.leg-dot { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+
+/* ── GRID ── */
+.grid-label {
+  font-size: 11px; color: var(--text-tertiary);
+  min-width: 38px; text-align: right; padding-right: 8px; line-height: 1;
+}
+.grid-row   { display: flex; align-items: stretch; margin-bottom: 2px; min-height: 36px; }
+.grid-cols  { display: flex; flex: 1; gap: 2px; }
+.day-header {
+  font-size: 11px; font-weight: 500; color: var(--text-secondary);
+  text-align: center; flex: 1; padding-bottom: 4px;
+}
+.day-header.today { color: var(--info-text); font-weight: 700; }
+.header-row     { display: flex; margin-bottom: 4px; }
+.header-spacer  { min-width: 38px; margin-right: 8px; }
+
+.block {
+  flex: 1;
+  border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 500;
+  text-align: center; padding: 2px; line-height: 1.2;
+  cursor: pointer;
+  transition: opacity 0.12s, transform 0.1s;
+  font-family: var(--font);
+  min-height: 36px;
+  touch-action: manipulation;
+}
+.block:hover { opacity: 0.82; transform: scale(1.02); }
+.block.today-col { box-shadow: inset 0 0 0 1.5px rgba(24,95,165,0.38); }
+
+/* Edit mode: dashed border on all editable blocks */
+.edit-mode .block:not(.b-free) {
+  outline: 1.5px dashed rgba(255,193,7,0.75);
+  outline-offset: -1px;
+}
+.edit-mode .block:not(.b-free):hover { transform: scale(1.04); }
+
+/* Activity colors */
+.b-sleep     { background: #CECBF6; color: #3C3489; }
+.b-morning   { background: #9FE1CB; color: #085041; }
+.b-deep1     { background: #378ADD; color: #042C53; }
+.b-job       { background: #AFA9EC; color: #26215C; }
+.b-shallow   { background: #B5D4F4; color: #0C447C; }
+.b-break     { background: #D3D1C7; color: #444441; }
+.b-gym       { background: #F5C4B3; color: #712B13; }
+.b-badminton { background: #F0997B; color: #4A1B0C; }
+.b-chinese   { background: #FAC775; color: #412402; }
+.b-family    { background: #C0DD97; color: #27500A; }
+.b-reading   { background: #EAF3DE; color: #3B6D11; }
+.b-meal      { background: #F1EFE8; color: #5F5E5A; }
+.b-free      { background: transparent; color: transparent; border: none; cursor: default; }
+
+/* ── DETAIL PANEL ── */
+.detail-panel {
+  background: var(--bg-secondary);
+  border-radius: var(--r-lg);
+  border: 0.5px solid var(--border-light);
+  padding: 1rem; margin-top: 1rem;
+}
+.detail-title { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+.detail-body  { color: var(--text-secondary); line-height: 1.65; font-size: 13px; }
+
+/* ── PRINCIPLES ── */
+.principle-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px; margin-top: 1rem;
+}
+.principle-card {
+  background: var(--bg-secondary);
+  border: 0.5px solid var(--border-light);
+  border-radius: var(--r-md); padding: 10px 12px;
+}
+.pc-label { font-size: 11px; color: var(--text-tertiary); margin-bottom: 4px; }
+.pc-val   { font-size: 14px; font-weight: 500; }
+
+/* ── SECTIONS ── */
+.schedule-section        { display: block; }
+.schedule-section.hidden { display: none; }
+.streak-section          { display: none; }
+.streak-section.visible  { display: block; }
+
+/* ── STREAK ── */
+.streak-date-header {
+  font-size: 15px; font-weight: 500;
+  padding-bottom: 0.75rem; margin-bottom: 1rem;
+  border-bottom: 0.5px solid var(--border-light);
+}
+
+.streak-label {
+  font-size: 11px; font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 8px; margin-top: 1.25rem;
+}
+.streak-label:first-of-type { margin-top: 0; }
+
+/* Checkin items */
+.checkin-list { display: flex; flex-direction: column; gap: 6px; }
+.checkin-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 12px;
+  border-radius: var(--r-md);
+  background: var(--bg-secondary);
+  border: 0.5px solid var(--border-light);
+  cursor: pointer;
+  transition: background 0.1s;
+  touch-action: manipulation;
+  user-select: none;
+}
+.checkin-item:hover   { background: var(--bg-tertiary); }
+.checkin-item.checked { background: #e8f5e9; border-color: #a5d6a7; }
+@media (prefers-color-scheme: dark) {
+  .checkin-item.checked { background: #1b3a1f; border-color: #2d6a31; }
+}
+
+.checkin-circle {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border-medium);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 12px;
+  transition: all 0.15s;
+}
+.checkin-item.checked .checkin-circle {
+  background: #4CAF50; border-color: #4CAF50; color: #fff;
+}
+.checkin-name { flex: 1; font-size: 14px; }
+.checkin-item.checked .checkin-name {
+  color: #2e7d32;
+  text-decoration: line-through;
+  text-decoration-color: rgba(46,125,50,0.4);
+}
+@media (prefers-color-scheme: dark) {
+  .checkin-item.checked .checkin-name { color: #81c784; }
+}
+.checkin-badge {
+  font-size: 11px; color: var(--text-tertiary);
+  white-space: nowrap;
+}
+.checkin-item.checked .checkin-badge { color: #4CAF50; }
+
+/* Progress bar */
+.progress-wrap {
+  margin-top: 0.75rem; padding: 10px 14px;
+  background: var(--bg-secondary);
+  border-radius: var(--r-md);
+  border: 0.5px solid var(--border-light);
+}
+.progress-header {
+  display: flex; justify-content: space-between;
+  font-size: 12px; color: var(--text-secondary);
+  margin-bottom: 7px;
+}
+.progress-track { height: 6px; background: var(--border-light); border-radius: 3px; overflow: hidden; }
+.progress-fill  { height: 100%; background: #4CAF50; border-radius: 3px; transition: width 0.35s ease; }
+
+/* Streak table */
+.streak-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.streak-table { width: 100%; border-collapse: collapse; min-width: 320px; }
+.streak-table th {
+  font-size: 11px; color: var(--text-tertiary);
+  text-align: left; padding: 6px 8px;
+  border-bottom: 0.5px solid var(--border-light);
+  white-space: nowrap;
+}
+.streak-table td {
+  padding: 9px 8px;
+  border-bottom: 0.5px solid var(--border-light);
+  font-size: 13px;
+  vertical-align: middle;
+}
+.streak-table tr:last-child td { border-bottom: none; }
+.streak-num  { font-size: 13px; font-weight: 500; white-space: nowrap; }
+.streak-best { font-size: 12px; color: var(--text-tertiary); white-space: nowrap; }
+
+.dot-row { display: flex; gap: 4px; align-items: center; }
+.dot {
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--border-light); flex-shrink: 0;
+  transition: background 0.2s;
+}
+.dot.done  { background: #4CAF50; }
+.dot.is-today { box-shadow: 0 0 0 2px var(--info-text); }
+.dot.done.is-today { background: #4CAF50; box-shadow: 0 0 0 2px rgba(24,95,165,0.5); }
+
+/* Reset edits notice */
+.reset-bar {
+  display: none;
+  margin-top: 0.75rem;
+  padding: 8px 12px;
+  background: #fff3cd; border: 0.5px solid #ffc107;
+  border-radius: var(--r-md);
+  font-size: 12px; color: #856404;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.reset-bar.hidden { display: none !important; }
+.reset-btn-inline {
+  font-size: 12px; color: #856404; background: none;
+  border: 0.5px solid #ffc107; border-radius: 4px;
+  padding: 3px 8px; cursor: pointer; font-family: var(--font);
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) {
+  .reset-bar    { background: #3d2e00; border-color: #ffc107; color: #ffc107; }
+  .reset-btn-inline { color: #ffc107; border-color: #ffc107; }
+}
+
+/* ── MODAL ── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.45); z-index: 200;
+  align-items: center; justify-content: center; padding: 1rem;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--bg-primary);
+  border-radius: var(--r-lg);
+  border: 0.5px solid var(--border-light);
+  padding: 1.25rem; width: 100%; max-width: 340px;
+  max-height: 85vh; overflow-y: auto;
+}
+.modal-title { font-size: 14px; font-weight: 500; margin-bottom: 1rem; }
+.act-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.act-opt {
+  padding: 9px 10px; border-radius: var(--r-md);
+  font-size: 12px; font-weight: 500;
+  cursor: pointer; text-align: left; border: none;
+  font-family: var(--font); touch-action: manipulation;
+  transition: opacity 0.1s;
+}
+.act-opt:hover { opacity: 0.8; }
+.modal-cancel {
+  margin-top: 1rem; width: 100%; padding: 10px;
+  border-radius: var(--r-md);
+  border: 0.5px solid var(--border-medium);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; font-family: var(--font);
+}
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center; font-size: 11px; color: var(--text-tertiary);
+  margin-top: 1rem; max-width: 820px; margin-left: auto; margin-right: auto;
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="page-header">
+  <div>
+    <div class="page-title">Matthew — Thời Khóa Biểu</div>
+    <div class="page-sub" id="page-sub">Đang tải…</div>
+  </div>
+</div>
+
+<div class="card">
+
+  <!-- Tab row -->
+  <div class="tab-row">
+    <div class="tabs-left" id="tabs"></div>
+    <button class="edit-btn" id="editBtn" onclick="toggleEdit()">✏️ Sửa</button>
+  </div>
+
+  <!-- ══ SCHEDULE SECTION ══ -->
+  <div class="schedule-section" id="scheduleSection">
+
+    <div class="legend">
+      <div class="leg-item"><div class="leg-dot b-sleep"></div>Ngủ</div>
+      <div class="leg-item"><div class="leg-dot b-morning"></div>Sáng</div>
+      <div class="leg-item"><div class="leg-dot b-deep1"></div>AWS</div>
+      <div class="leg-item"><div class="leg-dot b-job"></div>Job search</div>
+      <div class="leg-item"><div class="leg-dot b-shallow"></div>Shallow</div>
+      <div class="leg-item"><div class="leg-dot b-gym"></div>Gym</div>
+      <div class="leg-item"><div class="leg-dot b-badminton"></div>Cầu lông</div>
+      <div class="leg-item"><div class="leg-dot b-chinese"></div>Tiếng Trung</div>
+      <div class="leg-item"><div class="leg-dot b-family"></div>Gia đình</div>
+      <div class="leg-item"><div class="leg-dot b-reading"></div>Đọc sách</div>
+      <div class="leg-item"><div class="leg-dot b-meal"></div>Ăn / nghỉ</div>
+    </div>
+
+    <div class="header-row">
+      <div class="header-spacer"></div>
+      <div class="grid-cols" id="day-headers"></div>
+    </div>
+    <div id="grid-body"></div>
+
+    <!-- Edit mode: reset notice -->
+    <div class="reset-bar hidden" id="resetBar">
+      <span>Lịch đã được chỉnh sửa</span>
+      <button class="reset-btn-inline" onclick="resetEdits()">↩ Khôi phục gốc</button>
+    </div>
+
+    <div class="detail-panel">
+      <div class="detail-title" id="d-title">Nhấn vào một ô để xem chi tiết</div>
+      <div class="detail-body"  id="d-body">Mỗi block được thiết kế dựa trên nghiên cứu circadian rhythm và deep work theory.</div>
+    </div>
+
+    <div class="principle-row">
+      <div class="principle-card"><div class="pc-label">Deep work / ngày</div><div class="pc-val">~4 tiếng</div></div>
+      <div class="principle-card"><div class="pc-label">Ngủ mỗi đêm</div><div class="pc-val">7 tiếng</div></div>
+      <div class="principle-card"><div class="pc-label">Gym / tuần</div><div class="pc-val">3 buổi</div></div>
+      <div class="principle-card"><div class="pc-label">Đọc sách / ngày</div><div class="pc-val">30–45 phút</div></div>
+    </div>
+  </div>
+
+  <!-- ══ STREAK SECTION ══ -->
+  <div class="streak-section" id="streakSection">
+
+    <div class="streak-date-header" id="streakDate"></div>
+
+    <div class="streak-label">📋 Hôm nay — tick vào khi hoàn thành</div>
+    <div class="checkin-list" id="checkinList"></div>
+
+    <div class="progress-wrap">
+      <div class="progress-header">
+        <span>Tiến độ hôm nay</span>
+        <span id="progLabel">0 / 7</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="streak-label" style="margin-top:1.5rem">🔥 Streak theo thói quen</div>
+    <div class="streak-table-wrap">
+      <table class="streak-table">
+        <thead>
+          <tr>
+            <th>Thói quen</th>
+            <th>Hiện tại</th>
+            <th>Kỷ lục</th>
+            <th>7 ngày qua</th>
+          </tr>
+        </thead>
+        <tbody id="streakBody"></tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- Activity picker modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-title">Chọn hoạt động mới</div>
+    <div class="act-grid" id="actGrid"></div>
+    <button class="modal-cancel" onclick="closeModal()">Hủy</button>
+  </div>
+</div>
+
+<div class="footer">Product of Phan Minh Nhật · Generated with Sonnet4.6 · Research: Roenneberg (2012), Ericsson deliberate practice, Huberman protocol, PMC chronobiology studies</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// CONSTANTS
+// ═══════════════════════════════════════════════
+const DAYS = ['T2','T3','T4','T5','T6','T7','CN'];
+const SCHED_TABS  = ['Sáng (5–12h)','Chiều (12–18h)','Tối (18–23h)'];
+const SCHED_KEYS  = ['morning','afternoon','evening'];
+const DAY_VI = ['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+
+const ACTIVITIES = [
+  {t:'sleep',     l:'💤 Ngủ',         c:'b-sleep'},
+  {t:'morning',   l:'🌅 Routine',      c:'b-morning'},
+  {t:'deep1',     l:'💻 AWS',          c:'b-deep1'},
+  {t:'job',       l:'🎯 Job search',   c:'b-job'},
+  {t:'shallow',   l:'📋 Shallow',      c:'b-shallow'},
+  {t:'break',     l:'☕ Break',        c:'b-break'},
+  {t:'gym',       l:'🏋️ Gym',         c:'b-gym'},
+  {t:'badminton', l:'🏸 Cầu lông',    c:'b-badminton'},
+  {t:'chinese',   l:'🀄 Tiếng Trung',  c:'b-chinese'},
+  {t:'family',    l:'👨‍👩‍👧 Gia đình', c:'b-family'},
+  {t:'reading',   l:'📖 Đọc sách',    c:'b-reading'},
+  {t:'meal',      l:'🍜 Ăn / nghỉ',   c:'b-meal'},
+  {t:'free',      l:'⬜ Trống',        c:'b-free'},
+];
+const ACT = {};
+ACTIVITIES.forEach(a => ACT[a.t] = a);
+
+const HABITS = [
+  {id:'morning',   name:'🌅 Routine sáng'},
+  {id:'aws',       name:'💻 Deep work AWS'},
+  {id:'job',       name:'🎯 Job search'},
+  {id:'gym',       name:'🏋️ Gym'},
+  {id:'badminton', name:'🏸 Cầu lông'},
+  {id:'chinese',   name:'🀄 Tiếng Trung'},
+  {id:'reading',   name:'📖 Đọc sách'},
+];
+
+const DETAILS = {
+  sleep:    {title:'😴 Ngủ (7 tiếng)',             body:'Ngủ 23h–6h mỗi ngày. Consistency của giờ ngủ quan trọng hơn tổng số giờ (Roenneberg). Giữ giờ ngủ cố định kể cả cuối tuần để tránh "social jet lag" — làm giảm tới 33% hiệu suất nhận thức.'},
+  morning:  {title:'🌅 Morning protocol',           body:'Dậy 6h. 10 phút ánh sáng mặt trời (regulate cortisol, Huberman). Uống nước, không xem điện thoại 30 phút đầu. Kích hoạt cognitive alertness trước khi vào deep work.'},
+  deep1:    {title:'💻 Deep work — AWS Project',    body:'7h–11h là peak cognitive window (cortisol peak ~8–9h). Working memory, problem-solving và coding capacity ở mức cao nhất. Dùng cho architecture, code phức tạp, system design.'},
+  job:      {title:'🎯 Job search / HelloInterview',body:'Luyện DS&A và system design. Ericsson (deliberate practice): 3–4h/ngày là optimal cho skill acquisition — chất lượng quan trọng hơn số giờ.'},
+  shallow:  {title:'📋 Shallow work',               body:'Email, task management, planning. Đặt vào 14h–15h (post-lunch dip) — cognitive load thấp nhất, phù hợp cho low-cognition tasks.'},
+  gym:      {title:'🏋️ Gym / thể lực',             body:'Peak performance vào 16h–18h (body temp cao nhất, neuromuscular activation tối ưu, PMC 2024). Tập T3, T5 nhẹ hơn, T7 full.'},
+  badminton:{title:'🏸 Cầu lông (T2, T4)',          body:'Lịch cố định 18h–20h. Cầu lông vừa là thể thao vừa là social activity. Về nhà, shower và ăn tối trước 21h để không ảnh hưởng giấc ngủ.'},
+  chinese:  {title:'🀄 Tiếng Trung (T3, T5, CN)',   body:'Lịch cố định 19h–21h. Language learning buổi tối phù hợp — retrieval practice không đòi hỏi executive function cao như coding.'},
+  family:   {title:'👨‍👩‍👧 Thời gian gia đình',     body:'Ưu tiên T7 tối & CN sáng. Undivided attention (không điện thoại) quan trọng hơn số lượng giờ.'},
+  reading:  {title:'📖 Đọc sách (30–45 phút)',      body:'Đọc trước khi ngủ (21h30–22h). Sách giấy (không screen) giúp wind-down, giảm cortisol, cải thiện sleep quality. Chọn sách non-fiction hoặc tiểu thuyết.'},
+  meal:     {title:'🍜 Ăn / nghỉ',                  body:'Ăn sáng ~6h30, ăn trưa 12h, ăn tối ~20h30. Không làm việc trong lúc ăn — đây là micro-recovery duy trì focus cả ngày.'},
+  break:    {title:'☕ Break / NSDR',               body:'Sau 2h deep work: nghỉ 10–15 phút không màn hình. Huberman: NSDR / yoga nidra 10 phút sau lunch recharge cognitive capacity hiệu quả.'},
+  free:     {title:'✨ Thời gian tự do',            body:'Buffer cho công việc unexpected hoặc relax. Cần 15–20% unstructured time để tránh burnout lâu dài.'}
+};
+
+// ═══════════════════════════════════════════════
+// DEFAULT SCHEDULE DATA
+// ═══════════════════════════════════════════════
+const DEFAULT_SCHED = {
+  morning: [
+    [{t:'sleep',l:'💤 Ngủ'},{t:'sleep',l:'💤 Ngủ'},{t:'sleep',l:'💤 Ngủ'},{t:'sleep',l:'💤 Ngủ'},{t:'sleep',l:'💤 Ngủ'},{t:'sleep',l:'💤 Ngủ'},{t:'sleep',l:'💤 Ngủ'}],
+    [{t:'morning',l:'🌅 Routine'},{t:'morning',l:'🌅 Routine'},{t:'morning',l:'🌅 Routine'},{t:'morning',l:'🌅 Routine'},{t:'morning',l:'🌅 Routine'},{t:'morning',l:'🌅 Routine'},{t:'morning',l:'🌅 Routine'}],
+    [{t:'deep1',l:'💻 AWS'},{t:'deep1',l:'💻 AWS'},{t:'deep1',l:'💻 AWS'},{t:'deep1',l:'💻 AWS'},{t:'deep1',l:'💻 AWS'},{t:'job',l:'🎯 Interview'},{t:'job',l:'🎯 Interview'}],
+    [{t:'deep1',l:'💻 AWS'},{t:'deep1',l:'💻 AWS'},{t:'deep1',l:'💻 AWS'},{t:'deep1',l:'💻 AWS'},{t:'deep1',l:'💻 AWS'},{t:'job',l:'🎯 Interview'},{t:'family',l:'👨‍👩‍👧 Gia đình'}],
+    [{t:'job',l:'🎯 Job search'},{t:'job',l:'🎯 Job search'},{t:'job',l:'🎯 Job search'},{t:'job',l:'🎯 Job search'},{t:'job',l:'🎯 Job search'},{t:'reading',l:'📖 Đọc sách'},{t:'family',l:'👨‍👩‍👧 Gia đình'}],
+    [{t:'meal',l:'🍜 Ăn sáng'},{t:'meal',l:'🍜 Ăn sáng'},{t:'meal',l:'🍜 Ăn sáng'},{t:'meal',l:'🍜 Ăn sáng'},{t:'meal',l:'🍜 Ăn sáng'},{t:'meal',l:'🍜 Ăn sáng'},{t:'meal',l:'🍜 Ăn sáng'}],
+    [{t:'break',l:'☕ Break'},{t:'break',l:'☕ Break'},{t:'break',l:'☕ Break'},{t:'break',l:'☕ Break'},{t:'break',l:'☕ Break'},{t:'break',l:'☕ Break'},{t:'break',l:'☕ Break'}],
+  ],
+  afternoon: [
+    [{t:'meal',l:'🍜 Ăn trưa'},{t:'meal',l:'🍜 Ăn trưa'},{t:'meal',l:'🍜 Ăn trưa'},{t:'meal',l:'🍜 Ăn trưa'},{t:'meal',l:'🍜 Ăn trưa'},{t:'meal',l:'🍜 Ăn trưa'},{t:'meal',l:'🍜 Ăn trưa'}],
+    [{t:'break',l:'☕ NSDR'},{t:'break',l:'☕ NSDR'},{t:'break',l:'☕ NSDR'},{t:'break',l:'☕ NSDR'},{t:'break',l:'☕ NSDR'},{t:'break',l:'☕ NSDR'},{t:'break',l:'☕ NSDR'}],
+    [{t:'shallow',l:'📋 Shallow'},{t:'shallow',l:'📋 Shallow'},{t:'shallow',l:'📋 Shallow'},{t:'shallow',l:'📋 Shallow'},{t:'shallow',l:'📋 Shallow'},{t:'free',l:''},{t:'free',l:''}],
+    [{t:'deep1',l:'💻 AWS'},{t:'gym',l:'🏋️ Gym'},{t:'deep1',l:'💻 AWS'},{t:'gym',l:'🏋️ Gym nhẹ'},{t:'deep1',l:'💻 AWS'},{t:'gym',l:'🏋️ Gym'},{t:'free',l:''}],
+    [{t:'deep1',l:'💻 AWS'},{t:'gym',l:'🏋️ Gym'},{t:'deep1',l:'💻 AWS'},{t:'gym',l:'🏋️ Gym nhẹ'},{t:'deep1',l:'💻 AWS'},{t:'gym',l:'🏋️ Gym'},{t:'free',l:''}],
+    [{t:'meal',l:'🍱 Nghỉ'},{t:'meal',l:'🍱 Nghỉ'},{t:'meal',l:'🍱 Nghỉ'},{t:'meal',l:'🍱 Nghỉ'},{t:'meal',l:'🍱 Nghỉ'},{t:'family',l:'👨‍👩‍👧 Gia đình'},{t:'family',l:'👨‍👩‍👧 Gia đình'}],
+  ],
+  evening: [
+    [{t:'badminton',l:'🏸 Cầu lông'},{t:'meal',l:'🍜 Ăn tối'},{t:'badminton',l:'🏸 Cầu lông'},{t:'meal',l:'🍜 Ăn tối'},{t:'free',l:'🕹️ Free'},{t:'family',l:'👨‍👩‍👧 Gia đình'},{t:'free',l:'🚫 Bận'}],
+    [{t:'badminton',l:'🏸 Cầu lông'},{t:'chinese',l:'🀄 Tiếng Trung'},{t:'badminton',l:'🏸 Cầu lông'},{t:'chinese',l:'🀄 Tiếng Trung'},{t:'free',l:'🕹️ Free'},{t:'family',l:'👨‍👩‍👧 Gia đình'},{t:'free',l:'🚫 Bận'}],
+    [{t:'meal',l:'🍜 Ăn tối'},{t:'chinese',l:'🀄 Tiếng Trung'},{t:'meal',l:'🍜 Ăn tối'},{t:'chinese',l:'🀄 Tiếng Trung'},{t:'meal',l:'🍜 Ăn tối'},{t:'meal',l:'🍜 Ăn tối'},{t:'free',l:'🚫 Bận'}],
+    [{t:'reading',l:'📖 Đọc sách'},{t:'reading',l:'📖 Đọc sách'},{t:'reading',l:'📖 Đọc sách'},{t:'reading',l:'📖 Đọc sách'},{t:'reading',l:'📖 Đọc sách'},{t:'reading',l:'📖 Đọc sách'},{t:'chinese',l:'🀄 Tiếng Trung'}],
+    [{t:'sleep',l:'💤 Wind down'},{t:'sleep',l:'💤 Wind down'},{t:'sleep',l:'💤 Wind down'},{t:'sleep',l:'💤 Wind down'},{t:'sleep',l:'💤 Wind down'},{t:'sleep',l:'💤 Wind down'},{t:'chinese',l:'🀄 Tiếng Trung'}],
+    [{t:'sleep',l:'💤 Ngủ'},{t:'sleep',l:'💤 Ngủ'},{t:'sleep',l:'💤 Ngủ'},{t:'sleep',l:'💤 Ngủ'},{t:'sleep',l:'💤 Ngủ'},{t:'sleep',l:'💤 Ngủ'},{t:'sleep',l:'💤 Wind down'}],
+  ]
+};
+
+const TIME_LABELS = {
+  morning:   ['5h','6h','7h','8h','9h','10h','11h'],
+  afternoon: ['12h','13h','14h','15h','16h','17h'],
+  evening:   ['18h','19h','20h','21h','22h','23h']
+};
+
+// ═══════════════════════════════════════════════
+// LOCAL STORAGE
+// ═══════════════════════════════════════════════
+const STORE_KEY = 'matthew_v3';
+let DB = (() => {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); }
+  catch { return {}; }
+})();
+if (!DB.overrides) DB.overrides = {};
+if (!DB.checkins)  DB.checkins  = {};
+function persist() { localStorage.setItem(STORE_KEY, JSON.stringify(DB)); }
+
+// ═══════════════════════════════════════════════
+// DATE HELPERS
+// ═══════════════════════════════════════════════
+const todayStr = () => new Date().toISOString().slice(0,10);
+const todayCol = () => (new Date().getDay() + 6) % 7; // Mon=0
+function offsetDate(base, days) {
+  const d = new Date(base + 'T00:00:00');
+  d.setDate(d.getDate() + days);
+  return d.toISOString().slice(0,10);
+}
+function last7() {
+  const out = [];
+  for (let i = 6; i >= 0; i--) out.push(offsetDate(todayStr(), -i));
+  return out;
+}
+
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+let view      = 'morning';
+let editMode  = false;
+let section   = 'schedule';
+let pending   = null; // {vk, ri, di}
+
+// ═══════════════════════════════════════════════
+// SCHEDULE HELPERS
+// ═══════════════════════════════════════════════
+function ovKey(vk, ri, di) { return `${vk}_${ri}_${di}`; }
+function getCell(vk, ri, di) {
+  const ov = DB.overrides[ovKey(vk, ri, di)];
+  if (ov) return { t: ov, l: ACT[ov] ? ACT[ov].l : '' };
+  return DEFAULT_SCHED[vk][ri][di];
+}
+function hasOverrides() { return Object.keys(DB.overrides).length > 0; }
+
+// ═══════════════════════════════════════════════
+// RENDER SCHEDULE
+// ═══════════════════════════════════════════════
+function renderGrid() {
+  const rows = DEFAULT_SCHED[view];
+  const times = TIME_LABELS[view];
+  const tc = todayCol();
+  const body = document.getElementById('grid-body');
+  body.innerHTML = '';
+
+  rows.forEach((row, ri) => {
+    const rowDiv = document.createElement('div');
+    rowDiv.className = 'grid-row';
+
+    const lbl = document.createElement('div');
+    lbl.className = 'grid-label';
+    lbl.textContent = times[ri] || '';
+    rowDiv.appendChild(lbl);
+
+    const cols = document.createElement('div');
+    cols.className = 'grid-cols';
+    row.forEach((_, di) => {
+      const cell = getCell(view, ri, di);
+      const b = document.createElement('div');
+      b.className = 'block ' + (ACT[cell.t] ? ACT[cell.t].c : 'b-free');
+      if (di === tc) b.classList.add('today-col');
+      b.textContent = cell.l;
+      if (cell.t !== 'free') {
+        b.onclick = () => {
+          if (editMode) { pending = {vk: view, ri, di}; openModal(); }
+          else {
+            const d = DETAILS[cell.t] || {title: cell.l, body: ''};
+            document.getElementById('d-title').textContent = d.title;
+            document.getElementById('d-body').textContent  = d.body;
+          }
+        };
+      }
+      cols.appendChild(b);
+    });
+    rowDiv.appendChild(cols);
+    body.appendChild(rowDiv);
+  });
+
+  document.getElementById('scheduleSection').classList.toggle('edit-mode', editMode);
+  const rb = document.getElementById('resetBar');
+  if (editMode && hasOverrides()) rb.classList.remove('hidden');
+  else rb.classList.add('hidden');
+}
+
+// ═══════════════════════════════════════════════
+// TABS & SECTION SWITCHING
+// ═══════════════════════════════════════════════
+function buildTabs() {
+  const el = document.getElementById('tabs');
+  el.innerHTML = '';
+
+  SCHED_TABS.forEach((label, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'tab sched-tab' + (i === 0 ? ' active' : '');
+    btn.textContent = label;
+    btn.dataset.key = SCHED_KEYS[i];
+    btn.onclick = () => {
+      if (section !== 'schedule') goSection('schedule');
+      document.querySelectorAll('.sched-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      view = SCHED_KEYS[i];
+      renderGrid();
+    };
+    el.appendChild(btn);
+  });
+
+  const sb = document.createElement('button');
+  sb.className = 'tab streak-tab';
+  sb.id = 'streakTab';
+  sb.textContent = '🔥 Streak';
+  sb.onclick = () => goSection('streak');
+  el.appendChild(sb);
+}
+
+function goSection(s) {
+  section = s;
+  const isStreak = s === 'streak';
+  document.getElementById('scheduleSection').classList.toggle('hidden', isStreak);
+  document.getElementById('streakSection').classList.toggle('visible', isStreak);
+  document.getElementById('streakTab').classList.toggle('active', isStreak);
+  document.getElementById('editBtn').style.display = isStreak ? 'none' : '';
+  if (isStreak) {
+    document.querySelectorAll('.sched-tab').forEach(t => t.classList.remove('active'));
+    renderStreak();
+  } else {
+    document.querySelector(`.sched-tab[data-key="${view}"]`)?.classList.add('active');
+  }
+}
+
+// ═══════════════════════════════════════════════
+// EDIT MODE
+// ═══════════════════════════════════════════════
+function toggleEdit() {
+  editMode = !editMode;
+  const btn = document.getElementById('editBtn');
+  btn.classList.toggle('active', editMode);
+  btn.textContent = editMode ? '✅ Xong' : '✏️ Sửa';
+  renderGrid();
+}
+
+function resetEdits() {
+  if (!confirm('Khôi phục lịch về mặc định? Tất cả thay đổi sẽ bị xóa.')) return;
+  DB.overrides = {};
+  persist();
+  renderGrid();
+}
+
+// ═══════════════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════════════
+function openModal() {
+  const grid = document.getElementById('actGrid');
+  grid.innerHTML = '';
+  ACTIVITIES.forEach(a => {
+    const btn = document.createElement('button');
+    btn.className = 'act-opt ' + a.c;
+    btn.textContent = a.l;
+    btn.onclick = () => applyEdit(a.t);
+    grid.appendChild(btn);
+  });
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  pending = null;
+}
+
+function applyEdit(actType) {
+  if (!pending) return;
+  DB.overrides[ovKey(pending.vk, pending.ri, pending.di)] = actType;
+  persist();
+  closeModal();
+  renderGrid();
+}
+
+// ═══════════════════════════════════════════════
+// STREAK LOGIC
+// ═══════════════════════════════════════════════
+function getCheckin(id, date) {
+  return !!(DB.checkins[id] && DB.checkins[id][date]);
+}
+function setCheckin(id, date, val) {
+  if (!DB.checkins[id]) DB.checkins[id] = {};
+  if (val) DB.checkins[id][date] = true;
+  else delete DB.checkins[id][date];
+  persist();
+}
+
+function currentStreak(id) {
+  let n = 0, d = todayStr();
+  while (getCheckin(id, d)) {
+    n++;
+    d = offsetDate(d, -1);
+  }
+  return n;
+}
+
+function bestStreak(id) {
+  if (!DB.checkins[id]) return 0;
+  const dates = Object.keys(DB.checkins[id]).sort();
+  if (!dates.length) return 0;
+  let best = 1, run = 1;
+  for (let i = 1; i < dates.length; i++) {
+    const diff = (new Date(dates[i]) - new Date(dates[i-1])) / 86400000;
+    run = diff === 1 ? run + 1 : 1;
+    if (run > best) best = run;
+  }
+  return best;
+}
+
+// ═══════════════════════════════════════════════
+// RENDER STREAK
+// ═══════════════════════════════════════════════
+function renderStreak() {
+  const now  = new Date();
+  const dd   = now.getDate().toString().padStart(2,'0');
+  const mm   = (now.getMonth()+1).toString().padStart(2,'0');
+  document.getElementById('streakDate').textContent =
+    `📅 ${DAY_VI[now.getDay()]}, ${dd}/${mm}/${now.getFullYear()}`;
+
+  const today = todayStr();
+  const days7 = last7();
+  const list  = document.getElementById('checkinList');
+  list.innerHTML = '';
+  let done = 0;
+
+  HABITS.forEach(h => {
+    const checked = getCheckin(h.id, today);
+    if (checked) done++;
+    const item = document.createElement('div');
+    item.className = 'checkin-item' + (checked ? ' checked' : '');
+    item.innerHTML = `
+      <div class="checkin-circle">${checked ? '✓' : ''}</div>
+      <div class="checkin-name">${h.name}</div>
+      <div class="checkin-badge">${checked ? '✓ Xong' : '—'}</div>
+    `;
+    item.onclick = () => {
+      setCheckin(h.id, today, !checked);
+      renderStreak();
+    };
+    list.appendChild(item);
+  });
+
+  const pct = Math.round(done / HABITS.length * 100);
+  document.getElementById('progLabel').textContent = `${done} / ${HABITS.length}`;
+  document.getElementById('progFill').style.width  = pct + '%';
+
+  const tbody = document.getElementById('streakBody');
+  tbody.innerHTML = '';
+  HABITS.forEach(h => {
+    const cur  = currentStreak(h.id);
+    const best = bestStreak(h.id);
+    const dots = days7.map(d => {
+      const ok = getCheckin(h.id, d);
+      const cls = ['dot', ok ? 'done' : '', d === today ? 'is-today' : ''].filter(Boolean).join(' ');
+      return `<div class="${cls}" title="${d}"></div>`;
+    }).join('');
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${h.name}</td>
+      <td><span class="streak-num">🔥 ${cur}</span></td>
+      <td><span class="streak-best">⭐ ${best}</span></td>
+      <td><div class="dot-row">${dots}</div></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+function initDayHeaders() {
+  const tc = todayCol();
+  const el = document.getElementById('day-headers');
+  el.innerHTML = '';
+  DAYS.forEach((d, i) => {
+    const h = document.createElement('div');
+    h.className = 'day-header' + (i === tc ? ' today' : '');
+    h.textContent = d;
+    el.appendChild(h);
+  });
+}
+
+function initSubHeader() {
+  const now = new Date();
+  document.getElementById('page-sub').textContent =
+    `${DAY_VI[now.getDay()]} · Nhấn ô để xem chi tiết · Tự động lưu`;
+}
+
+// Register service worker (works when served over http/https)
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+buildTabs();
+initDayHeaders();
+initSubHeader();
+renderGrid();
+</script>
+</body>
+</html>

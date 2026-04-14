@@ -1,0 +1,18 @@
+{
+  "name": "Matthew — Thời Khóa Biểu",
+  "short_name": "Lịch",
+  "description": "Thời khóa biểu tối ưu theo chronobiology và deep work theory",
+  "start_url": "./matthew_weekly_schedule.html",
+  "display": "standalone",
+  "background_color": "#f5f4f0",
+  "theme_color": "#1a1a18",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
